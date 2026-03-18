@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruan Bardt | Programador & Arquiteto de Soluções</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* CORE - RESET & VARIAVEIS */
+        :root {
+            --bg: #0a0a0c;
+            --bg-accent: #141417;
+            --text: #e1e1e6;
+            --text-dim: #a1a1aa;
+            --accent: #00f3ff; /* Cyan Neon Bolado */
+            --accent-glow: rgba(0, 243, 255, 0.3);
+            --code-font: 'Fira Code', monospace;
+            --body-font: 'Inter', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body { background-color: var(--bg); color: var(--text); font-family: var(--body-font); overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* UTILIDADES */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .glitch { position: relative; display: inline-block; color: var(--accent); }
+        .glitch::before, .glitch::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .glitch::before { left: 2px; text-shadow: -2px 0 #ff00c1; clip: rect(44px, 450px, 56px, 0); animation: glitch-anim 5s infinite linear alternate-reverse; }
+        .glitch::after { left: -2px; text-shadow: -2px 0 #00fff9; clip: rect(85px, 450px, 140px, 0); animation: glitch-anim 3s infinite linear alternate-reverse; }
+
+        /* HEADER & NAV */
+        header { position: fixed; top: 0; width: 100%; background: rgba(10, 10, 12, 0.8); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        nav { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .logo { font-family: var(--code-font); font-weight: 700; font-size: 1.2rem; color: var(--text); }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-size: 0.9rem; color: var(--text-dim); }
+        .nav-links a:hover { color: var(--accent); text-shadow: 0 0 10px var(--accent-glow); }
+
+        /* HERO SECTION */
+        #hero { height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; }
+        #hero::before { content: ''; position: absolute; width: 300px; height: 300px; background: var(--accent); filter: blur(150px); opacity: 0.1; border-radius: 50%; z-index: -1; }
+        .hero-content { text-align: center; }
+        .pre-title { font-family: var(--code-font); color: var(--accent); font-size: 0.9rem; margin-bottom: 10px; display: block; opacity: 0; animation: fade-in 0.5s forwards 0.2s; }
+        h1 { font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px; letter-spacing: -2px; opacity: 0; animation: fade-in 0.5s forwards 0.4s; }
+        .hero-bio { max-width: 600px; margin: 0 auto 40px; color: var(--text-dim); font-size: 1.1rem; line-height: 1.6; opacity: 0; animation: fade-in 0.5s forwards 0.6s; }
+        .btn { display: inline-block; padding: 12px 30px; border: 1px solid var(--accent); color: var(--accent); font-family: var(--code-font); font-weight: 600; font-size: 0.9rem; border-radius: 4px; opacity: 0; animation: fade-in 0.5s forwards 0.8s; }
+        .btn:hover { background: var(--accent-glow); box-shadow: 0 0 20px var(--accent-glow); transform: translateY(-2px); }
+
+        /* SKILLS SECTION */
+        #skills { padding: 100px 0; background-color: var(--bg-accent); border-top: 1px solid rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.03); }
+        h2 { font-size: 2.5rem; font-weight: 800; text-align: center; margin-bottom: 60px; letter-spacing: -1px; }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .skill-card { background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.03); padding: 30px; border-radius: 8px; transition: var(--transition); position: relative; overflow: hidden; }
+        .skill-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: var(--transition); }
+        .skill-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.1); background: rgba(255,255,255,0.02); }
+        .skill-card:hover::after { transform: scaleX(1); }
+        .skill-icon { font-size: 1.5rem; color: var(--accent); font-family: var(--code-font); margin-bottom: 20px; display: block; }
+        .skill-card h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 700; }
+        .skill-card p { color: var(--text-dim); font-size: 0.9rem; line-height: 1.6; }
+
+        /* CONTACT SECTION */
+        #contact { padding: 100px 0; text-align: center; }
+        .contact-content { max-width: 600px; margin: 0 auto; }
+        #contact h2 { margin-bottom: 20px; }
+        #contact p { color: var(--text-dim); margin-bottom: 40px; line-height: 1.6; }
+        .social-links { display: flex; justify-content: center; gap: 20px; font-family: var(--code-font); font-size: 0.9rem; }
+        .social-links a { padding: 10px 20px; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; }
+        .social-links a:hover { border-color: var(--accent); color: var(--accent); background: rgba(0, 243, 255, 0.05); }
+
+        /* FOOTER */
+        footer { padding: 30px 0; text-align: center; font-family: var(--code-font); font-size: 0.8rem; color: #555; border-top: 1px solid rgba(255,255,255,0.03); }
+
+        /* ANIMATIONS */
+        @keyframes glitch-anim { 
+            0% { clip: rect(31px, 9999px, 94px, 0); } 
+            20% { clip: rect(62px, 9999px, 42px, 0); } 
+            40% { clip: rect(16px, 9999px, 78px, 0); } 
+            60% { clip: rect(86px, 9999px, 12px, 0); } 
+            80% { clip: rect(5px, 9999px, 102px, 0); } 
+            100% { clip: rect(92px, 9999px, 55px, 0); } 
+        }
+        @keyframes fade-in { to { opacity: 1; transform: translateY(0); } }
+        [data-anime] { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+        [data-anime].animate { opacity: 1; transform: translateY(0); }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">&lt;RUAN.<span>BARDT</span> /&gt;</a>
+                <ul class="nav-links">
+                    <li><a href="#hero">Início</a></li>
+                    <li><a href="#skills">Habilidades</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="container hero-content">
+                <span class="pre-title">// Olá, eu sou o</span>
+                <h1 data-text="Ruan Bardt">Ruan Bardt</h1>
+                <p class="hero-bio">
+                    Programador apaixonado por transformar café em código elegante. Especialista em construir soluções digitais robustas, escaláveis e focadas na experiência do usuário. Do backend ao deploy.
+                </p>
+                <a href="#contact" class="btn">_vamos_conversar();</a>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container">
+                <h2 data-anime="scroll">_minhas_habilidades</h2>
+                <div class="skills-grid">
+                    
+                    <div class="skill-card" data-anime="scroll">
+                        <span class="skill-icon">01.</span>
+                        <h3>Backend</h3>
+                        <p>Desenvolvimento de APIs RESTful seguras e escaláveis utilizando Node.js, Python ou Go. Foco em arquitetura limpa.</p>
+                    </div>
+
+                    <div class="skill-card" data-anime="scroll">
+                        <span class="skill-icon">02.</span>
+                        <h3>Frontend</h3>
+                        <p>Criação de interfaces modernas, responsivas e interativas com React, Vue.js ou Javascript puro (como este site!).</p>
+                    </div>
+
+                    <div class="skill-card" data-anime="scroll">
+                        <span class="skill-icon">03.</span>
+                        <h3>DevOps & Cloud</h3>
+                        <p>Gestão de infraestrutura, deploys automatizados (CI/CD) e otimização de performance no Cloudflare (Pages, Workers, DNS).</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container contact-content">
+                <h2 data-anime="scroll">// Pronto para criar?</h2>
+                <p data-anime="scroll">
+                    Estou sempre aberto a novos desafios e parcerias interessantes. Se você tem uma ideia ou precisa de ajuda com um projeto, me mande uma mensagem.
+                </p>
+                <div class="social-links" data-anime="scroll">
+                    <a href="mailto:ruan.c.bardt@gmail.com" target="_blank">_email</a>
+                    <a href="https://github.com/SeuUsuario" target="_blank">_github</a>
+                    <a href="https://linkedin.com/in/SeuUsuario" target="_blank">_linkedin</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="year"></span> mygle.com.br // Ruan C. Bardt // <span class="accent">All rights reserved.</span></p>
+        </div>
+    </footer>
+
+    <script>
+        // Set Year
+        document.getElementById('year').innerText = new Date().getFullYear();
+
+        // Scroll Animation Logic
+        const debounce = function(func, wait, immediate) {
+            let timeout;
+            return function(...args) {
+                const context = this;
+                const later = function() {
+                    timeout = null;
+                    if (!immediate) func.apply(context, args);
+                };
+                const callNow = immediate && !timeout;
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+                if (callNow) func.apply(context, args);
+            };
+        };
+
+        const target = document.querySelectorAll('[data-anime="scroll"]');
+        const animationClass = 'animate';
+
+        function animeScroll() {
+            const windowTop = window.pageYOffset + (window.innerHeight * 3 / 4);
+            target.forEach(function(element) {
+                if((windowTop) > element.offsetTop) {
+                    element.classList.add(animationClass);
+                } else {
+                    element.classList.remove(animationClass);
+                }
+            })
+        }
+
+        animeScroll(); // Run once to check elements already on screen
+
+        if(target.length) {
+            window.addEventListener('scroll', debounce(function() {
+                animeScroll();
+            }, 20)); // Debounce for performance
+        }
+    </script>
+</body>
+</html>
