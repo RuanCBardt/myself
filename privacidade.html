@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade | Mygle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* CORE */
+        :root {
+            --bg: #0a0a0c;
+            --bg-accent: #141417;
+            --text: #e1e1e6;
+            --text-dim: #a1a1aa;
+            --accent: #00f3ff;
+            --accent-glow: rgba(0, 243, 255, 0.3);
+            --code-font: 'Fira Code', monospace;
+            --body-font: 'Inter', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body { background-color: var(--bg); color: var(--text); font-family: var(--body-font); overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* UTILIDADES */
+        .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+        /* HEADER & NAV */
+        header { position: fixed; top: 0; width: 100%; background: rgba(10, 10, 12, 0.8); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        nav { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .logo { font-family: var(--code-font); font-weight: 700; font-size: 1.2rem; color: var(--text); }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-size: 0.9rem; color: var(--text-dim); }
+        .nav-links a:hover { color: var(--accent); text-shadow: 0 0 10px var(--accent-glow); }
+
+        /* PAGE CONTENT */
+        .page-wrapper { padding: 130px 0 80px; }
+
+        .page-header { margin-bottom: 60px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .page-tag { font-family: var(--code-font); color: var(--accent); font-size: 0.85rem; display: block; margin-bottom: 12px; }
+        .page-header h1 { font-size: 3rem; font-weight: 800; letter-spacing: -2px; line-height: 1.1; }
+        .page-meta { margin-top: 16px; font-size: 0.85rem; color: var(--text-dim); font-family: var(--code-font); }
+
+        /* DOCUMENT BODY */
+        .doc-content { display: flex; flex-direction: column; gap: 50px; }
+
+        .doc-section { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+        .doc-section.animate { opacity: 1; transform: translateY(0); }
+
+        .section-number { font-family: var(--code-font); color: var(--accent); font-size: 0.8rem; display: block; margin-bottom: 10px; }
+        .doc-section h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 18px; letter-spacing: -0.5px; }
+
+        .doc-section p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 14px;
+        }
+        .doc-section p:last-child { margin-bottom: 0; }
+
+        .doc-section ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .doc-section ul li {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            padding-left: 20px;
+            position: relative;
+        }
+        .doc-section ul li::before {
+            content: '//';
+            font-family: var(--code-font);
+            color: var(--accent);
+            font-size: 0.8rem;
+            position: absolute;
+            left: 0;
+        }
+
+        .highlight-box {
+            background: rgba(0, 243, 255, 0.04);
+            border: 1px solid rgba(0, 243, 255, 0.15);
+            border-left: 3px solid var(--accent);
+            border-radius: 4px;
+            padding: 20px 24px;
+            margin-top: 20px;
+        }
+        .highlight-box p { color: var(--text); margin-bottom: 0; }
+
+        .badge-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+        .badge {
+            font-family: var(--code-font);
+            font-size: 0.8rem;
+            color: var(--accent);
+            background: rgba(0, 243, 255, 0.06);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 4px;
+            padding: 6px 14px;
+        }
+
+        .contact-link { color: var(--accent); font-family: var(--code-font); font-size: 0.9rem; }
+        .contact-link:hover { text-shadow: 0 0 10px var(--accent-glow); }
+
+        /* FOOTER */
+        footer { padding: 30px 0; text-align: center; font-family: var(--code-font); font-size: 0.8rem; color: #555; border-top: 1px solid rgba(255,255,255,0.03); margin-top: 60px; }
+        footer a { color: var(--text-dim); }
+        footer a:hover { color: var(--accent); }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 2rem; letter-spacing: -1px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="/" class="logo">&lt;MYGLE.<span>COM.BR</span> /&gt;</a>
+                <ul class="nav-links">
+                    <li><a href="/">Início</a></li>
+                    <li><a href="/privacidade.html">Privacidade</a></li>
+                    <li><a href="/termos-de-servico.html">Termos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+        <div class="container">
+
+            <div class="page-header">
+                <span class="page-tag">// legal_docs/politica-de-privacidade.md</span>
+                <h1>Política de Privacidade</h1>
+                <p class="page-meta">// última atualização: 2026-04-09 &nbsp;|&nbsp; domínio: mygle.com.br</p>
+            </div>
+
+            <div class="doc-content">
+
+                <div class="doc-section">
+                    <p>A <strong>Mygle</strong> ("nós", "nosso") leva a sua privacidade a sério. Esta Política descreve como coletamos, usamos, armazenamos e protegemos os dados pessoais dos Usuários do site <strong>mygle.com.br</strong>, em conformidade com a <strong>Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018)</strong>.</p>
+                    <div class="highlight-box">
+                        <p>Ao utilizar a Plataforma, você declara que leu e concorda com esta Política. Caso não concorde, por favor, não utilize nossos serviços.</p>
+                    </div>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">01.</span>
+                    <h2>Quais Dados Coletamos</h2>
+                    <p>Podemos coletar os seguintes tipos de dados, dependendo de como você interaje com a Plataforma:</p>
+                    <ul>
+                        <li><strong>Dados de identificação:</strong> nome, endereço de e-mail e outros dados fornecidos voluntariamente em formulários de contato ou cadastro.</li>
+                        <li><strong>Dados de uso:</strong> páginas visitadas, tempo de sessão, cliques e interações dentro da Plataforma.</li>
+                        <li><strong>Dados técnicos:</strong> endereço IP, tipo de navegador, sistema operacional e identificadores de dispositivo.</li>
+                        <li><strong>Cookies e tecnologias similares:</strong> para melhorar a experiência de navegação (detalhado na seção 06).</li>
+                    </ul>
+                    <p>Não coletamos dados sensíveis (como dados de saúde, biométricos ou de origem racial) sem seu consentimento explícito.</p>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">02.</span>
+                    <h2>Finalidade do Tratamento</h2>
+                    <p>Seus dados são utilizados exclusivamente para as seguintes finalidades:</p>
+                    <ul>
+                        <li>Fornecer, operar e melhorar os serviços da Plataforma.</li>
+                        <li>Responder a contatos, solicitações e suporte ao Usuário.</li>
+                        <li>Analisar o desempenho e o comportamento de uso para aprimorar a experiência.</li>
+                        <li>Cumprir obrigações legais e regulatórias.</li>
+                        <li>Prevenir fraudes, ataques e abusos à Plataforma.</li>
+                    </ul>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">03.</span>
+                    <h2>Base Legal</h2>
+                    <p>O tratamento dos seus dados pessoais é fundamentado nas seguintes bases legais previstas na LGPD:</p>
+                    <div class="badge-grid">
+                        <span class="badge">Consentimento (art. 7º, I)</span>
+                        <span class="badge">Execução de contrato (art. 7º, V)</span>
+                        <span class="badge">Legítimo interesse (art. 7º, IX)</span>
+                        <span class="badge">Obrigação legal (art. 7º, II)</span>
+                    </div>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">04.</span>
+                    <h2>Compartilhamento de Dados</h2>
+                    <p>Não vendemos, alugamos ou comercializamos seus dados pessoais. Podemos compartilhá-los apenas nos seguintes casos:</p>
+                    <ul>
+                        <li>Com prestadores de serviços essenciais para a operação da Plataforma (hospedagem, análise de dados, infraestrutura de e-mail), vinculados por contratos que garantam a proteção dos seus dados.</li>
+                        <li>Com autoridades competentes, quando exigido por lei, ordem judicial ou para proteção dos nossos direitos legais.</li>
+                        <li>Em caso de fusão, aquisição ou venda de ativos — com aviso prévio ao Usuário.</li>
+                    </ul>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">05.</span>
+                    <h2>Armazenamento e Segurança</h2>
+                    <p>Adotamos medidas técnicas e organizacionais adequadas para proteger seus dados contra acesso não autorizado, alteração, divulgação ou destruição, incluindo criptografia, controle de acesso e monitoramento contínuo.</p>
+                    <p>Os dados são armazenados pelo tempo necessário para cumprir as finalidades descritas nesta Política ou pelo prazo mínimo exigido pela legislação vigente. Após esse período, os dados são eliminados com segurança.</p>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">06.</span>
+                    <h2>Cookies</h2>
+                    <p>Utilizamos cookies e tecnologias similares para:</p>
+                    <ul>
+                        <li><strong>Funcionais:</strong> garantir o funcionamento correto da Plataforma.</li>
+                        <li><strong>Analíticos:</strong> compreender como os Usuários interagem com o site (dados anonimizados).</li>
+                    </ul>
+                    <p>Você pode gerenciar ou desativar cookies nas configurações do seu navegador. A desativação de alguns cookies pode impactar funcionalidades da Plataforma.</p>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">07.</span>
+                    <h2>Seus Direitos (LGPD)</h2>
+                    <p>Conforme a LGPD, você tem os seguintes direitos em relação aos seus dados pessoais:</p>
+                    <ul>
+                        <li>Confirmação da existência de tratamento.</li>
+                        <li>Acesso aos dados que temos sobre você.</li>
+                        <li>Correção de dados incompletos, inexatos ou desatualizados.</li>
+                        <li>Anonimização, bloqueio ou eliminação de dados desnecessários.</li>
+                        <li>Portabilidade dos dados a outro fornecedor, quando aplicável.</li>
+                        <li>Revogação do consentimento a qualquer momento.</li>
+                        <li>Informação sobre as entidades com as quais compartilhamos seus dados.</li>
+                    </ul>
+                    <p>Para exercer seus direitos, entre em contato pelo e-mail indicado na seção 09.</p>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">08.</span>
+                    <h2>Transferência Internacional de Dados</h2>
+                    <p>Caso seus dados sejam transferidos para servidores fora do Brasil (por exemplo, serviços de infraestrutura em nuvem), garantimos que essa transferência ocorre em conformidade com a LGPD, assegurando nível adequado de proteção por meio de cláusulas contratuais ou mecanismos reconhecidos pela Autoridade Nacional de Proteção de Dados (ANPD).</p>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">09.</span>
+                    <h2>Encarregado de Dados (DPO)</h2>
+                    <p>Para dúvidas, requisições ou exercício dos seus direitos previstos na LGPD, entre em contato com nosso Encarregado de Proteção de Dados:</p>
+                    <div class="highlight-box">
+                        <p>
+                            <strong>Mygle — Encarregado de Dados</strong><br>
+                            Site: <a href="https://mygle.com.br" class="contact-link">mygle.com.br</a><br>
+                            E-mail: <a href="mailto:ruan@mygle.com.br" class="contact-link">ruan@mygle.com.br</a>
+                        </p>
+                    </div>
+                    <p style="margin-top: 16px;">Responderemos às solicitações no prazo de até <strong>15 dias úteis</strong>, conforme previsto na LGPD.</p>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">10.</span>
+                    <h2>Atualizações desta Política</h2>
+                    <p>Esta Política pode ser atualizada periodicamente para refletir mudanças nas nossas práticas ou na legislação. Notificaremos Usuários cadastrados sobre alterações relevantes. A data da última revisão está sempre indicada no topo desta página.</p>
+                    <p>O uso continuado da Plataforma após a publicação de alterações implica a aceitação da nova versão.</p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 mygle.com.br &nbsp;|&nbsp; <a href="/termos-de-servico.html">Termos de Serviço</a> &nbsp;|&nbsp; <a href="/privacidade.html">Privacidade</a></p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.doc-section').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

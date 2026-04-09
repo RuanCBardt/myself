@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termos de Serviço | Mygle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* CORE */
+        :root {
+            --bg: #0a0a0c;
+            --bg-accent: #141417;
+            --text: #e1e1e6;
+            --text-dim: #a1a1aa;
+            --accent: #00f3ff;
+            --accent-glow: rgba(0, 243, 255, 0.3);
+            --code-font: 'Fira Code', monospace;
+            --body-font: 'Inter', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body { background-color: var(--bg); color: var(--text); font-family: var(--body-font); overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* UTILIDADES */
+        .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+        /* HEADER & NAV */
+        header { position: fixed; top: 0; width: 100%; background: rgba(10, 10, 12, 0.8); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        nav { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .logo { font-family: var(--code-font); font-weight: 700; font-size: 1.2rem; color: var(--text); }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-size: 0.9rem; color: var(--text-dim); }
+        .nav-links a:hover { color: var(--accent); text-shadow: 0 0 10px var(--accent-glow); }
+
+        /* PAGE CONTENT */
+        .page-wrapper { padding: 130px 0 80px; }
+
+        .page-header { margin-bottom: 60px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .page-tag { font-family: var(--code-font); color: var(--accent); font-size: 0.85rem; display: block; margin-bottom: 12px; }
+        .page-header h1 { font-size: 3rem; font-weight: 800; letter-spacing: -2px; line-height: 1.1; }
+        .page-meta { margin-top: 16px; font-size: 0.85rem; color: var(--text-dim); font-family: var(--code-font); }
+
+        /* DOCUMENT BODY */
+        .doc-content { display: flex; flex-direction: column; gap: 50px; }
+
+        .doc-section { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+        .doc-section.animate { opacity: 1; transform: translateY(0); }
+
+        .section-number { font-family: var(--code-font); color: var(--accent); font-size: 0.8rem; display: block; margin-bottom: 10px; }
+        .doc-section h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 18px; letter-spacing: -0.5px; }
+
+        .doc-section p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 14px;
+        }
+        .doc-section p:last-child { margin-bottom: 0; }
+
+        .doc-section ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .doc-section ul li {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            padding-left: 20px;
+            position: relative;
+        }
+        .doc-section ul li::before {
+            content: '//';
+            font-family: var(--code-font);
+            color: var(--accent);
+            font-size: 0.8rem;
+            position: absolute;
+            left: 0;
+        }
+
+        .highlight-box {
+            background: rgba(0, 243, 255, 0.04);
+            border: 1px solid rgba(0, 243, 255, 0.15);
+            border-left: 3px solid var(--accent);
+            border-radius: 4px;
+            padding: 20px 24px;
+            margin-top: 20px;
+        }
+        .highlight-box p { color: var(--text); margin-bottom: 0; }
+
+        .contact-link { color: var(--accent); font-family: var(--code-font); font-size: 0.9rem; }
+        .contact-link:hover { text-shadow: 0 0 10px var(--accent-glow); }
+
+        /* FOOTER */
+        footer { padding: 30px 0; text-align: center; font-family: var(--code-font); font-size: 0.8rem; color: #555; border-top: 1px solid rgba(255,255,255,0.03); margin-top: 60px; }
+        footer a { color: var(--text-dim); }
+        footer a:hover { color: var(--accent); }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 2rem; letter-spacing: -1px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="/" class="logo">&lt;MYGLE.<span>COM.BR</span> /&gt;</a>
+                <ul class="nav-links">
+                    <li><a href="/">Início</a></li>
+                    <li><a href="/privacidade.html">Privacidade</a></li>
+                    <li><a href="/termos-de-servico.html">Termos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+        <div class="container">
+
+            <div class="page-header">
+                <span class="page-tag">// legal_docs/termos-de-servico.md</span>
+                <h1>Termos de Serviço</h1>
+                <p class="page-meta">// última atualização: 2026-04-09 &nbsp;|&nbsp; domínio: mygle.com.br</p>
+            </div>
+
+            <div class="doc-content">
+
+                <div class="doc-section">
+                    <p>Ao acessar e utilizar o site <strong>mygle.com.br</strong> ("Plataforma"), você concorda com os presentes Termos de Serviço. Leia com atenção antes de continuar. Se não concordar com qualquer disposição, interrompa o uso da Plataforma.</p>
+                    <div class="highlight-box">
+                        <p>Estes termos constituem um contrato vinculante entre você ("Usuário") e <strong>Mygle</strong>, operador da Plataforma, com sede no Brasil.</p>
+                    </div>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">01.</span>
+                    <h2>Uso Aceitável</h2>
+                    <p>O uso da Plataforma é permitido desde que o Usuário respeite as seguintes condições:</p>
+                    <ul>
+                        <li>Não utilizar a Plataforma para fins ilegais, fraudulentos ou prejudiciais a terceiros.</li>
+                        <li>Não tentar burlar, comprometer ou atacar a segurança da Plataforma ou de sua infraestrutura.</li>
+                        <li>Não realizar scraping, coleta automatizada de dados ou engenharia reversa sem autorização prévia e por escrito.</li>
+                        <li>Não distribuir vírus, malware ou qualquer código malicioso por meio da Plataforma.</li>
+                        <li>Respeitar os direitos de propriedade intelectual de todos os conteúdos disponibilizados.</li>
+                    </ul>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">02.</span>
+                    <h2>Propriedade Intelectual</h2>
+                    <p>Todo o conteúdo presente na Plataforma — incluindo, mas não se limitando a textos, design, logotipos, código-fonte e imagens — é de propriedade exclusiva da Mygle ou de seus respectivos licenciadores, protegidos pelas leis brasileiras de direitos autorais e propriedade intelectual.</p>
+                    <p>É vedada a reprodução, distribuição, modificação ou uso comercial de qualquer conteúdo sem autorização prévia e expressa do titular dos direitos.</p>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">03.</span>
+                    <h2>Contas e Responsabilidade do Usuário</h2>
+                    <p>Caso a Plataforma ofereça recursos de cadastro, o Usuário é integralmente responsável por:</p>
+                    <ul>
+                        <li>Manter suas credenciais de acesso em sigilo e segurança.</li>
+                        <li>Todas as atividades realizadas com sua conta.</li>
+                        <li>Notificar imediatamente a Mygle em caso de uso não autorizado.</li>
+                    </ul>
+                    <p>A Mygle reserva-se o direito de suspender ou encerrar contas que violem estes Termos, sem aviso prévio.</p>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">04.</span>
+                    <h2>Isenção de Garantias</h2>
+                    <p>A Plataforma é fornecida no estado em que se encontra (<em>"as is"</em>), sem garantias expressas ou implícitas de qualquer natureza. A Mygle não garante que a Plataforma estará sempre disponível, livre de erros ou que atenderá a necessidades específicas do Usuário.</p>
+                    <p>O uso dos serviços é de inteira responsabilidade do Usuário.</p>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">05.</span>
+                    <h2>Limitação de Responsabilidade</h2>
+                    <p>Na máxima extensão permitida pela legislação brasileira aplicável, a Mygle não será responsável por quaisquer danos diretos, indiretos, incidentais, especiais ou consequentes resultantes do uso ou da impossibilidade de uso da Plataforma.</p>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">06.</span>
+                    <h2>Links Externos</h2>
+                    <p>A Plataforma pode conter links para sites ou serviços de terceiros. A Mygle não tem controle sobre o conteúdo, políticas ou práticas desses sites e não se responsabiliza por quaisquer danos ou perdas relacionados ao uso dos mesmos. A inclusão de um link não implica endosso ou recomendação.</p>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">07.</span>
+                    <h2>Privacidade</h2>
+                    <p>O tratamento de dados pessoais dos Usuários é regido pela nossa <a href="/privacidade.html" class="contact-link">Política de Privacidade</a>, que integra estes Termos por referência e está em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).</p>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">08.</span>
+                    <h2>Modificações dos Termos</h2>
+                    <p>A Mygle reserva-se o direito de alterar estes Termos a qualquer momento. As modificações entrarão em vigor a partir da publicação na Plataforma. O uso continuado após as alterações implica a aceitação dos novos Termos. Recomendamos a revisão periódica desta página.</p>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">09.</span>
+                    <h2>Legislação Aplicável e Foro</h2>
+                    <p>Estes Termos são regidos pela legislação da República Federativa do Brasil. Para dirimir eventuais controvérsias, as partes elegem o foro da comarca do domicílio do Usuário, conforme o art. 101, inciso I, do Código de Defesa do Consumidor, quando aplicável.</p>
+                </div>
+
+                <div class="doc-section">
+                    <span class="section-number">10.</span>
+                    <h2>Contato</h2>
+                    <p>Dúvidas, solicitações ou reclamações relacionadas a estes Termos podem ser enviadas para:</p>
+                    <div class="highlight-box">
+                        <p>
+                            <strong>Mygle</strong><br>
+                            Site: <a href="https://mygle.com.br" class="contact-link">mygle.com.br</a><br>
+                            E-mail: <a href="mailto:ruan@mygle.com.br" class="contact-link">ruan@mygle.com.br</a>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 mygle.com.br &nbsp;|&nbsp; <a href="/termos-de-servico.html">Termos de Serviço</a> &nbsp;|&nbsp; <a href="/privacidade.html">Privacidade</a></p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.doc-section').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
